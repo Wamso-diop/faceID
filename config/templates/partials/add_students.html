@@ -1,0 +1,925 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="main-content">
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h2 class="mb-1">Ajouter un nouvel étudiant</h2>
+                        <p class="text-muted mb-0">Remplissez le formulaire ci-dessous pour ajouter un étudiant</p>
+                    </div>
+                    <a href="{% url 'students:list-students' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i> Retour à la liste
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="POST" enctype="multipart/form-data" class="needs-validation" action="" novalidate>
+                            {% csrf_token %}
+                            
+                            <!-- Informations Personnelles -->
+                            <div class="mb-5">
+                                <h5 class="mb-3 border-bottom pb-2">
+                                    <i class="fas fa-user-circle text-primary me-2"></i>
+                                    Informations personnelles
+                                </h5>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstName" class="form-label">
+                                            <i class="fas fa-user text-muted me-1"></i> Prénom *
+                                        </label>
+                                        <input type="text" class="form-control form-control-lg" 
+                                               id="firstName" name="first_name" 
+                                               placeholder="Ex: Jean" required>
+                                        <div class="invalid-feedback">
+                                            Veuillez saisir le prénom de l'étudiant.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastName" class="form-label">
+                                            <i class="fas fa-user text-muted me-1"></i> Nom *
+                                        </label>
+                                        <input type="text" class="form-control form-control-lg" 
+                                               id="lastName" name="last_name" 
+                                               placeholder="Ex: Dupont" required>
+                                        <div class="invalid-feedback">
+                                            Veuillez saisir le nom de l'étudiant.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">
+                                            <i class="fas fa-envelope text-muted me-1"></i> Adresse email *
+                                        </label>
+                                        <input type="email" class="form-control form-control-lg" 
+                                               id="email" name="email" 
+                                               placeholder="jean.dupont@email.com" required>
+                                        <div class="invalid-feedback">
+                                            Veuillez saisir une adresse email valide.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label for="phone" class="form-label">
+                                            <i class="fas fa-phone text-muted me-1"></i> Téléphone
+                                        </label>
+                                        <input type="tel" class="form-control form-control-lg" 
+                                               id="phone" name="phone" 
+                                               placeholder="+33 1 23 45 67 89">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">
+                                        <i class="fas fa-home text-muted me-1"></i> Adresse
+                                    </label>
+                                    <textarea class="form-control" id="address" name="address" 
+                                              rows="2" placeholder="Adresse complète"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Informations Académiques -->
+                            <div class="mb-5">
+                                <h5 class="mb-3 border-bottom pb-2">
+                                    <i class="fas fa-graduation-cap text-primary me-2"></i>
+                                    Informations académiques
+                                </h5>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="studentNumber" class="form-label">
+                                            <i class="fas fa-id-card text-muted me-1"></i> Numéro d'étudiant *
+                                        </label>
+                                        <input type="text" class="form-control form-control-lg" 
+                                               id="studentNumber" name="student_number" 
+                                               placeholder="Ex: ETU00123" required>
+                                        <div class="invalid-feedback">
+                                            Veuillez saisir le numéro d'étudiant.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label for="program" class="form-label">
+                                            <i class="fas fa-book text-muted me-1"></i> Programme *
+                                        </label>
+                                        <select class="form-select form-select-lg" id="program" name="program" required>
+                                            <option value="" selected disabled>Sélectionnez un programme</option>
+                                            <option value="Informatique">Informatique</option>
+                                            <option value="Génie Logiciel">Génie Logiciel</option>
+                                            <option value="Réseaux et Télécoms">Réseaux et Télécoms</option>
+                                            <option value="Génie civil">Génie civil</option>
+                                            <option value="Génie maritime">Génie maritime</option>
+                                            <option value="Génie Energetique">Génie Energetique</option>
+                                            <option value="Administration">Administration</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Veuillez sélectionner un programme.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="yearLevel" class="form-label">
+                                            <i class="fas fa-calendar-alt text-muted me-1"></i> Année d'étude *
+                                        </label>
+                                        <select class="form-select form-select-lg" id="yearLevel" name="year_level" required>
+                                            <option value="" selected disabled>Sélectionnez</option>
+                                            <option value="1">1ère année</option>
+                                            <option value="2">2ème année</option>
+                                            <option value="3">3ème année</option>
+                                            <option value="4">4ème année</option>
+                                            <option value="5">5ème année</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Veuillez sélectionner l'année d'étude.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4 mb-3">
+                                        <label for="create_at" class="form-label">
+                                            <i class="fas fa-calendar-plus text-muted me-1"></i> Date d'inscription *
+                                        </label>
+                                        <input type="date" class="form-control form-control-lg" 
+                                               id="create_at" name="create_at" required>
+                                        <div class="invalid-feedback">
+                                            Veuillez sélectionner la date d'inscription.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4 mb-3">
+                                        <label for="status" class="form-label">
+                                            <i class="fas fa-circle text-muted me-1"></i> Statut *
+                                        </label>
+                                        <select class="form-select form-select-lg" id="status" name="is_active" required>
+                                            <option value="true" selected>Actif</option>
+                                            <option value="false">Inactif</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Photo de profil -->
+                            <div class="mb-4">
+                                <h5 class="mb-3 border-bottom pb-2">
+                                    <i class="fas fa-camera text-primary me-2"></i>
+                                    Photo de profil
+                                </h5>
+                                
+                                <!-- Tabs -->
+                                <ul class="nav nav-tabs mb-4" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="upload-tab" data-bs-toggle="tab" 
+                                                data-bs-target="#upload-panel" type="button" role="tab">
+                                            <i class="fas fa-upload me-2"></i> Télécharger
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="camera-tab" data-bs-toggle="tab" 
+                                                data-bs-target="#camera-panel" type="button" role="tab">
+                                            <i class="fas fa-video me-2"></i> Utiliser la caméra
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <!-- Tab Content -->
+                                <div class="tab-content">
+                                    <!-- Upload Tab -->
+                                    <div class="tab-pane fade show active" id="upload-panel" role="tabpanel">
+                                        <div class="row align-items-center">
+                                            <div class="col-lg-4 mb-4 mb-lg-0">
+                                                <div class="photo-preview-container">
+                                                    <div class="photo-preview" id="photoPreview">
+                                                        <div class="photo-placeholder">
+                                                            <i class="fas fa-user fa-4x text-muted"></i>
+                                                            <p class="text-muted mt-2 small">Aucune photo</p>
+                                                        </div>
+                                                        <img id="previewImage" class="d-none" alt="Aperçu">
+                                                    </div>
+                                                    <label class="btn btn-outline-primary btn-lg w-100 mt-3">
+                                                        <i class="fas fa-cloud-upload-alt me-2"></i>
+                                                        Choisir une photo
+                                                        <input type="file" id="photoInput" name="photo" 
+                                                               accept="image/*" class="d-none">
+                                                    </label>
+                                                    <small class="text-muted d-block mt-2">JPG, PNG ou GIF. Max 2MB.</small>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-lg-8">
+                                                <div id="qualityInfo" class="alert alert-info d-none">
+                                                    <h6 class="alert-heading"><i class="fas fa-check-circle me-2"></i>Qualité détectée</h6>
+                                                    <div id="qualityDetails"></div>
+                                                </div>
+                                                <div id="qualityWarning" class="alert alert-warning d-none">
+                                                    <h6 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Avertissement qualité</h6>
+                                                    <div id="qualityWarningText"></div>
+                                                </div>
+                                                <div class="alert alert-light border">
+                                                    <i class="fas fa-info-circle me-2"></i>
+                                                    <strong>Conseils :</strong>
+                                                    <ul class="mb-0 mt-2 small">
+                                                        <li>Utilisez une photo carrée ou rectangulaire</li>
+                                                        <li>Le visage doit être bien visible</li>
+                                                        <li>Éclairage suffisant recommandé</li>
+                                                        <li>Résolution minimale : 300x300 pixels</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Camera Tab -->
+                                    <div class="tab-pane fade" id="camera-panel" role="tabpanel">
+                                        <div class="row">
+                                            <div class="col-lg-8 mx-auto">
+                                                <!-- Camera Feed -->
+                                                <div id="cameraSection" class="d-none">
+                                                    <div class="camera-container mb-4">
+                                                        <video id="cameraVideo" playsinline></video>
+                                                    </div>
+                                                    
+                                                    <div class="d-flex gap-2 justify-content-center mb-4 flex-wrap">
+                                                        <button type="button" id="captureBtn" class="btn btn-primary btn-lg">
+                                                            <i class="fas fa-camera me-2"></i> Prendre une photo
+                                                        </button>
+                                                        <button type="button" id="stopCameraBtn" class="btn btn-outline-danger btn-lg">
+                                                            <i class="fas fa-times me-2"></i> Fermer
+                                                        </button>
+                                                    </div>
+
+                                                    <canvas id="cameraCanvas" class="d-none"></canvas>
+                                                </div>
+
+                                                <!-- Camera Start -->
+                                                <div id="startCameraSection">
+                                                    <div class="alert alert-info mb-4">
+                                                        <i class="fas fa-info-circle me-2"></i>
+                                                        Assurez-vous que votre caméra fonctionne correctement. 
+                                                        Vous pourrez recadrer et ajuster votre photo avant de la soumettre.
+                                                    </div>
+                                                    <button type="button" id="startCameraBtn" class="btn btn-primary btn-lg w-100">
+                                                        <i class="fas fa-video me-2"></i> Démarrer la caméra
+                                                    </button>
+                                                </div>
+
+                                                <!-- Capture Preview and Crop -->
+                                                <div id="capturePreviewSection" class="d-none">
+                                                    <h6 class="mb-3">Aperçu et recadrage</h6>
+                                                    <div class="crop-container mb-4">
+                                                        <img id="capturePreview" alt="Aperçu capture">
+                                                    </div>
+                                                    <div class="alert alert-info mb-4">
+                                                        <small>Vous pouvez recadrer l'image en utilisant les contrôles ci-dessous</small>
+                                                    </div>
+                                                    <div class="crop-controls mb-4">
+                                                        <label class="form-label">Zoom : <span id="zoomValue">100</span>%</label>
+                                                        <input type="range" id="zoomSlider" class="form-range" min="50" max="200" value="100">
+                                                    </div>
+                                                    <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                                        <button type="button" id="confirmCropBtn" class="btn btn-success btn-lg">
+                                                            <i class="fas fa-check me-2"></i> Valider
+                                                        </button>
+                                                        <button type="button" id="retakeCameraBtn" class="btn btn-outline-secondary btn-lg">
+                                                            <i class="fas fa-redo me-2"></i> Reprendre
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden input for camera photo -->
+                                <input type="hidden" id="cameraPhotoData" name="camera_photo_data">
+                            </div>
+
+                            <!-- Boutons d'action -->
+                            <div class="d-flex justify-content-end gap-3 pt-4 border-top flex-wrap">
+                                <button type="reset" class="btn btn-outline-secondary btn-lg px-4">
+                                    <i class="fas fa-redo me-2"></i> Réinitialiser
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-lg px-4">
+                                    <i class="fas fa-save me-2"></i> Enregistrer l'étudiant
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar d'aide -->
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-question-circle me-2"></i>
+                            Informations utiles
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-light border mb-3">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-asterisk text-danger me-1"></i> Champs obligatoires
+                            </h6>
+                            <p class="mb-0 small">Tous les champs marqués d'un * sont obligatoires.</p>
+                        </div>
+                        
+                        <div class="alert alert-light border mb-3">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-id-card text-info me-1"></i> Numéro d'étudiant
+                            </h6>
+                            <p class="mb-0 small">Le numéro doit être unique pour chaque étudiant.</p>
+                        </div>
+                        
+                        <div class="alert alert-light border mb-3">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-envelope text-success me-1"></i> Email
+                            </h6>
+                            <p class="mb-0 small">Utilisez l'adresse email institutionnelle si possible.</p>
+                        </div>
+                        
+                        <div class="alert alert-light border">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-camera text-warning me-1"></i> Photo de profil
+                            </h6>
+                            <p class="mb-0 small">Vous pouvez télécharger une photo ou utiliser votre caméra.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Statistiques -->
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h6 class="card-title mb-3">
+                            <i class="fas fa-chart-bar me-2 text-primary"></i>
+                            Statistiques actuelles
+                        </h6>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Étudiants actifs :</span>
+                            <span class="fw-bold text-success">{{ active_students_count }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Étudiants inactifs :</span>
+                            <span class="fw-bold text-secondary">{{ inactive_students_count }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Total étudiants :</span>
+                            <span class="fw-bold text-primary">{{ total_students_count }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    /* Photo Upload Styles */
+    .photo-preview-container {
+        border: 2px dashed #dee2e6;
+        border-radius: 15px;
+        padding: 30px 20px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+    
+    .photo-preview-container:hover {
+        border-color: #0d6efd;
+        background: #f0f7ff;
+    }
+    
+    .photo-preview {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+        border-radius: 10px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .photo-placeholder {
+        color: #adb5bd;
+        text-align: center;
+    }
+    
+    #previewImage {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Camera Styles */
+    .camera-container {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        background: #000;
+        border-radius: 15px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+    }
+
+    #cameraVideo {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+    .crop-container {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        background: #f8f9fa;
+        border-radius: 15px;
+        overflow: hidden;
+        aspect-ratio: 1/1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #capturePreview {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    .crop-controls {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .form-range {
+        height: 8px;
+    }
+
+    /* Form Styles */
+    .form-control-lg, .form-select-lg {
+        padding: 12px 16px;
+        font-size: 16px;
+    }
+    
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+    
+    .card {
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        background: transparent;
+        border-bottom: 1px solid #dee2e6;
+        padding: 20px;
+    }
+    
+    .card-body {
+        padding: 30px;
+    }
+    
+    .border-bottom {
+        border-bottom: 2px solid #f1f3f4 !important;
+    }
+
+    /* Validation Styles */
+    .was-validated .form-control:invalid,
+    .form-control.is-invalid {
+        border-color: #dc3545;
+    }
+    
+    .was-validated .form-control:valid,
+    .form-control.is-valid {
+        border-color: #198754;
+    }
+    
+    .btn-lg {
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+    
+    .alert-light {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+    }
+
+    .nav-tabs .nav-link {
+        color: #495057;
+        border: none;
+        border-bottom: 3px solid transparent;
+        padding: 12px 16px;
+    }
+
+    .nav-tabs .nav-link.active {
+        color: #0d6efd;
+        border-bottom: 3px solid #0d6efd;
+        background: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 20px;
+        }
+
+        .btn-lg {
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .photo-preview {
+            width: 150px;
+            height: 150px;
+        }
+
+        .camera-container {
+            aspect-ratio: 16/9;
+        }
+
+        .crop-container {
+            aspect-ratio: 1/1;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+        }
+
+        .d-flex {
+            flex-direction: column;
+        }
+
+        .gap-2 > * + * {
+            margin-left: 0;
+            margin-top: 0.5rem;
+        }
+
+        .gap-3 > * + * {
+            margin-left: 0;
+            margin-top: 0.75rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .container-fluid {
+            padding: 0.5rem;
+        }
+
+        .card {
+            margin-bottom: 1rem;
+        }
+
+        .photo-preview {
+            width: 120px;
+            height: 120px;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        .d-flex.flex-wrap {
+            flex-direction: column;
+        }
+
+        .col-lg-4, .col-lg-8 {
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let stream = null;
+    let capturedImageData = null;
+    let currentZoom = 100;
+
+    // ===== UPLOAD TAB =====
+    const photoInput = document.getElementById('photoInput');
+    const previewImage = document.getElementById('previewImage');
+    const photoPlaceholder = document.querySelector('.photo-placeholder');
+    const qualityInfo = document.getElementById('qualityInfo');
+    const qualityWarning = document.getElementById('qualityWarning');
+
+    photoInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        processUploadedFile(file);
+    });
+
+    function processUploadedFile(file) {
+        if (!file) return;
+
+        if (file.size > 2 * 1024 * 1024) {
+            showAlert('Le fichier est trop volumineux. Maximum 2MB.', 'warning');
+            photoInput.value = '';
+            return;
+        }
+
+        if (!file.type.match('image.*')) {
+            showAlert('Veuillez sélectionner une image.', 'warning');
+            photoInput.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const quality = checkImageQuality(img);
+                displayQualityInfo(quality);
+                
+                previewImage.src = e.target.result;
+                previewImage.classList.remove('d-none');
+                photoPlaceholder.classList.add('d-none');
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function checkImageQuality(img) {
+        const quality = {
+            width: img.width,
+            height: img.height,
+            aspectRatio: (img.width / img.height).toFixed(2),
+            isSquare: Math.abs(img.width - img.height) < 50,
+            hasMinResolution: img.width >= 300 && img.height >= 300,
+            warnings: []
+        };
+
+        if (!quality.hasMinResolution) {
+            quality.warnings.push(`Résolution trop faible (${img.width}x${img.height}). Minimum 300x300 recommandé.`);
+        }
+        if (!quality.isSquare && quality.aspectRatio > 2 || quality.aspectRatio < 0.5) {
+            quality.warnings.push('L\'aspect ratio est très étendu. Une photo carrée ou légèrement rectangulaire est préférable.');
+        }
+
+        return quality;
+    }
+
+    function displayQualityInfo(quality) {
+        if (quality.warnings.length > 0) {
+            qualityWarning.classList.remove('d-none');
+            qualityInfo.classList.add('d-none');
+            document.getElementById('qualityWarningText').innerHTML = 
+                quality.warnings.map(w => `<li>${w}</li>`).join('');
+        } else {
+            qualityInfo.classList.remove('d-none');
+            qualityWarning.classList.add('d-none');
+            document.getElementById('qualityDetails').innerHTML = `
+                <ul class="mb-0">
+                    <li>Résolution : ${quality.width}x${quality.height} pixels</li>
+                    <li>Aspect ratio : ${quality.aspectRatio}</li>
+                    <li>Type : ${quality.isSquare ? 'Carrée' : 'Rectangulaire'}</li>
+                    <li>✓ Qualité satisfaisante</li>
+                </ul>
+            `;
+        }
+    }
+
+    // ===== CAMERA TAB =====
+    const startCameraBtn = document.getElementById('startCameraBtn');
+    const captureBtn = document.getElementById('captureBtn');
+    const stopCameraBtn = document.getElementById('stopCameraBtn');
+    const confirmCropBtn = document.getElementById('confirmCropBtn');
+    const retakeCameraBtn = document.getElementById('retakeCameraBtn');
+    const cameraVideo = document.getElementById('cameraVideo');
+    const cameraCanvas = document.getElementById('cameraCanvas');
+    const cameraSection = document.getElementById('cameraSection');
+    const startCameraSection = document.getElementById('startCameraSection');
+    const capturePreviewSection = document.getElementById('capturePreviewSection');
+    const capturePreview = document.getElementById('capturePreview');
+    const zoomSlider = document.getElementById('zoomSlider');
+    const zoomValue = document.getElementById('zoomValue');
+    const cameraPhotoData = document.getElementById('cameraPhotoData');
+
+    startCameraBtn.addEventListener('click', startCamera);
+    captureBtn.addEventListener('click', capturePhoto);
+    stopCameraBtn.addEventListener('click', stopCamera);
+    confirmCropBtn.addEventListener('click', confirmCapture);
+    retakeCameraBtn.addEventListener('click', retakePhoto);
+    zoomSlider.addEventListener('input', adjustZoom);
+
+    async function startCamera() {
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+                audio: false
+            });
+            
+            cameraVideo.srcObject = stream;
+            cameraVideo.play();
+            
+            startCameraSection.classList.add('d-none');
+            cameraSection.classList.remove('d-none');
+        } catch (err) {
+            showAlert('Impossible d\'accéder à la caméra. Vérifiez les permissions.', 'danger');
+        }
+    }
+
+    function stopCamera() {
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+        cameraSection.classList.add('d-none');
+        capturePreviewSection.classList.add('d-none');
+        startCameraSection.classList.remove('d-none');
+        currentZoom = 100;
+        zoomSlider.value = 100;
+    }
+
+    function capturePhoto() {
+        const video = cameraVideo;
+        const canvas = cameraCanvas;
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        ctx.drawImage(video, 0, 0);
+        capturedImageData = canvas.toDataURL('image/jpeg', 0.95);
+        
+        capturePreview.src = capturedImageData;
+        cameraSection.classList.add('d-none');
+        capturePreviewSection.classList.remove('d-none');
+    }
+
+    function adjustZoom() {
+        const zoomLevel = parseInt(zoomSlider.value);
+        zoomValue.textContent = zoomLevel;
+        currentZoom = zoomLevel / 100;
+        
+        const scale = currentZoom;
+        capturePreview.style.transform = `scale(${scale})`;
+        capturePreview.style.transformOrigin = 'center';
+    }
+
+    function confirmCapture() {
+        const canvas = document.createElement('canvas');
+        const img = new Image();
+        
+        img.onload = function() {
+            canvas.width = 500;
+            canvas.height = 500;
+            const ctx = canvas.getContext('2d');
+            
+            const size = Math.min(img.width, img.height);
+            const x = (img.width - size) / 2;
+            const y = (img.height - size) / 2;
+            
+            ctx.drawImage(img, x, y, size, size, 0, 0, 500, 500);
+            
+            const croppedData = canvas.toDataURL('image/jpeg', 0.95);
+            
+            // Convertir le base64 en File pour le formulaire
+            canvas.toBlob(function(blob) {
+                const file = new File([blob], 'camera_photo.jpg', { type: 'image/jpeg' });
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                photoInput.files = dataTransfer.files;
+                
+                previewImage.src = croppedData;
+                previewImage.classList.remove('d-none');
+                photoPlaceholder.classList.add('d-none');
+                
+                stopCamera();
+                
+                document.getElementById('upload-tab').click();
+                showAlert('Photo capturée avec succès !', 'success');
+            }, 'image/jpeg', 0.95);
+        };
+        
+        img.src = capturedImageData;
+    }
+
+    function retakePhoto() {
+        capturePreviewSection.classList.add('d-none');
+        cameraSection.classList.remove('d-none');
+    }
+
+    function showAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.body.insertBefore(alertDiv, document.body.firstChild);
+        
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 5000);
+    }
+
+    // ===== FORM VALIDATION =====
+    const forms = document.querySelectorAll('.needs-validation');
+    
+    Array.from(forms).forEach(function(form) {
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            
+            form.classList.add('was-validated');
+            
+            const emailInput = document.getElementById('email');
+            if (emailInput.value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailInput.value)) {
+                    emailInput.setCustomValidity('Veuillez saisir une adresse email valide.');
+                } else {
+                    emailInput.setCustomValidity('');
+                }
+            }
+        }, false);
+    });
+
+    document.querySelector('button[type="reset"]').addEventListener('click', function() {
+        setTimeout(() => {
+            previewImage.classList.add('d-none');
+            photoPlaceholder.classList.remove('d-none');
+            previewImage.src = '';
+            cameraPhotoData.value = '';
+            photoInput.value = '';
+            qualityInfo.classList.add('d-none');
+            qualityWarning.classList.add('d-none');
+        }, 100);
+    });
+
+    const today = new Date().toISOString().split('T')[0];
+    const createAtInput = document.getElementById('create_at');
+    if (createAtInput) {
+        createAtInput.value = today;
+    }
+
+    // Drag and drop
+    const photoPreview = document.getElementById('photoPreview');
+    
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        photoPreview.addEventListener(eventName, preventDefaults, false);
+    });
+    
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    
+    ['dragenter', 'dragover'].forEach(eventName => {
+        photoPreview.addEventListener(eventName, () => {
+            photoPreview.parentElement.style.borderColor = '#0d6efd';
+            photoPreview.parentElement.style.background = '#e7f1ff';
+        }, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName => {
+        photoPreview.addEventListener(eventName, () => {
+            photoPreview.parentElement.style.borderColor = '#dee2e6';
+            photoPreview.parentElement.style.background = '#f8f9fa';
+        }, false);
+    });
+    
+    photoPreview.addEventListener('drop', function(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        
+        if (files.length) {
+            photoInput.files = files;
+            photoInput.dispatchEvent(new Event('change'));
+        }
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+        <div class="card-body text-center">
+            <h4 class="text-danger mb-3">
+                <i class="fas fa-exclamation-triangle"></i>
+                Confirmation de suppression
+            </h4>
+
+            <p>
+                Voulez-vous vraiment supprimer l’étudiant :
+                <strong>{{ student.first_name }} {{ student.last_name }}</strong>
+                (<strong>{{ student.student_number }}</strong>) ?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <a href="{% url 'students:list-students' %}" class="btn btn-secondary">
+                    Annuler
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    Supprimer définitivement
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

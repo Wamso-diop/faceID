@@ -1,0 +1,124 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="main-content">
+    <div class="container-fluid py-4">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">Détails de l’étudiant</h2>
+                <p class="text-muted mb-0">
+                    Informations complètes de l’étudiant
+                </p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{% url 'students:edit-student' student.id %}" class="btn btn-warning">
+                    <i class="fas fa-edit me-1"></i> Modifier
+                </a>
+                <a href="{% url 'students:delete-student' student.id %}" class="btn btn-danger">
+                    <i class="fas fa-trash me-1"></i> Supprimer
+                </a>
+                <a href="{% url 'students:list-students' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Retour
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Colonne photo -->
+            <div class="col-lg-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        {% if student.photo %}
+                            <img src="{{ student.photo.url }}" 
+                                 class="img-fluid rounded mb-3"
+                                 style="max-height: 250px;"
+                                 alt="Photo étudiant">
+                        {% else %}
+                            <img src="{% static 'img/default-user.png' %}" 
+                                 class="img-fluid rounded mb-3"
+                                 style="max-height: 250px;"
+                                 alt="Photo par défaut">
+                        {% endif %}
+
+                        <h5 class="fw-bold">
+                            {{ student.first_name }} {{ student.last_name }}
+                        </h5>
+
+                        <p class="text-muted mb-2">
+                            Matricule : <strong>{{ student.student_number }}</strong>
+                        </p>
+
+                        {% if student.is_active %}
+                            <span class="badge bg-success">Actif</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactif</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne infos -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Informations académiques
+                        </h5>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Email :</strong><br>
+                                {{ student.email|default:"—" }}
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Téléphone :</strong><br>
+                                {{ student.phone|default:"—" }}
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Programme :</strong><br>
+                                {{ student.program }}
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Niveau :</strong><br>
+                                Niveau {{ student.year_level }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <strong>Date d’inscription :</strong><br>
+                                {{ student.created_at|date:"d/m/Y H:i" }}
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Dernière modification :</strong><br>
+                                {{ student.updated_at|date:"d/m/Y H:i" }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zone future : reconnaissance faciale -->
+                <div class="card mt-4 border-dashed">
+                    <div class="card-body text-center text-muted">
+                        <i class="fas fa-camera fa-2x mb-2"></i>
+                        <p class="mb-0">
+                            Reconnaissance faciale — bientôt disponible
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

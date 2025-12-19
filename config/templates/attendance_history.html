@@ -1,0 +1,189 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="main-content">
+
+    <!-- ===== HEADER ===== -->
+    <div class="main-header d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-outline-secondary me-3 d-lg-none" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <button class="btn btn-outline-secondary me-3 d-none d-lg-inline-block" id="sidebarToggle">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div>
+                <h1 class="mb-0">Historique des présences</h1>
+                <small class="text-muted">
+                    Analyse et suivi des présences enregistrées
+                </small>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="fas fa-download me-2"></i>Exporter
+            </button>
+            <div class="dropdown-menu dropdown-menu-end">
+                <a class="dropdown-item" href="#"><i class="fas fa-file-excel me-2"></i>Excel</a>
+                <a class="dropdown-item" href="#"><i class="fas fa-file-csv me-2"></i>CSV</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== STATS ===== -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-icon success"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-number">{{ stats.total }}</div>
+                <div class="stat-label">Présences</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-icon warning"><i class="fas fa-clock"></i></div>
+                <div class="stat-number">{{ stats.late }}</div>
+                <div class="stat-label">Retards</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-icon danger"><i class="fas fa-times-circle"></i></div>
+                <div class="stat-number">{{ stats.absent }}</div>
+                <div class="stat-label">Absences</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-icon primary"><i class="fas fa-chart-bar"></i></div>
+                <div class="stat-number">{{ stats.rate }}%</div>
+                <div class="stat-label">Taux global</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TABLE ===== -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Enregistrements</h5>
+            <small class="text-muted">
+                {{ stats.total }} ligne{{ stats.total|pluralize }}
+            </small>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Cours</th>
+                            <th>Étudiant</th>
+                            <th>Heure</th>
+                            <th>Statut</th>
+                            <th>Confiance</th>
+                            <th>Méthode</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for a in attendances %}
+                        <tr>
+                            <td>{{ a.session_date }}</td>
+
+                            <td>
+                                {% if a.course %}
+                                    {{ a.course.name }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <strong>{{ a.student.first_name }} {{ a.student.last_name }}</strong><br>
+                                <small class="text-muted">{{ a.student.student_number }}</small>
+                            </td>
+
+                            <td>
+                                {% if a.check_in_time %}
+                                    {{ a.check_in_time|time:"H:i:s" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if a.status == "present" %}
+                                    <span class="badge bg-success">Présent</span>
+                                {% elif a.status == "late" %}
+                                    <span class="badge bg-warning text-dark">En retard</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Absent</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if a.confidence %}
+                                    {{ a.confidence|floatformat:2 }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-primary">Reconnaissance</span>
+                            </td>
+
+                            <td>
+                                <button class="btn btn-sm btn-outline-secondary"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#correctionModal">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                Aucun enregistrement de présence
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===== MODAL CORRECTION ===== -->
+<div class="modal fade" id="correctionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Correction manuelle</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="text-muted">
+                    Cette fonctionnalité sera activée dans une prochaine version.
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
